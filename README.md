@@ -1,33 +1,35 @@
-# React + TypeScript + Vite
+# SupportDesk — Support Ticket Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A minimal, responsive **Support Ticket Management** dashboard built with React, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Overview Metrics**: Dynamically tracks Total, Open, In Progress, and Resolved tickets based on confirmed saved statuses.
+- **Status Filtering**: Filter tickets by `All`, `Open`, `In Progress`, or `Resolved`, with live matching counts and a clear empty state.
+- **Deterministic Mock API** (`src/lib/api.ts`):
+  - `fetchTickets`: Simulates an ~800ms async load with skeleton placeholders and graceful error recovery.
+  - `updateTicketStatus`: Simulates an ~500ms async save where the **first save attempt deterministically fails** (`"Failed to save status. Please try again."`), preserving the previously saved status and the user's pending selection so they can **Retry** and succeed on the next attempt. This behavior resets on every page reload.
+- **Accessible & Responsive**: Semantic HTML, keyboard-accessible controls, visible focus states, status icons paired with text labels, and `role="alert"` / `aria-live` announcements.
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the Oxlint configuration
+- Node.js 20.19+ or 22.12+
+- npm
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Installation & Development
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-# ticket-support-dashboard
+Open the local URL printed by Vite (typically `http://localhost:5173`).
+
+### Available Scripts
+
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Run TypeScript type checking (`tsc -b`) and build for production
+- `npm run lint` — Run `oxlint`
+- `npm run preview` — Preview the production build locally
